@@ -16,7 +16,7 @@ def add_outside_temperature(measurement: Measurement, response: Response):
     created = service.add(measurement)
     if created is None:
         return Response(status_code= status.HTTP_409_CONFLICT)
-    response.headers["Location"] = f"/api/temperature/outside"
+    response.headers["Location"] ="/api/temperature/outside"
     return created
 
 @app.get("/api/temperature/outside", response_model= Measurement)
