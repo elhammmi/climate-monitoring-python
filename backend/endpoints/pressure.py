@@ -1,0 +1,27 @@
+from fastapi import FastAPI, Response, status, HTTPException
+from models.measurement import Measurement
+from services.measurement_service import MeasurementService
+
+app = FastAPI()
+service = MeasurementService
+
+@app.post("/api/inside/pressure",tatus_code=status.HTTP_201_CREATED, response_model=Measurement)
+def add_inside_pressure(measurement: Measurement, response: Response):
+    if measurement.type != "pressure":
+        raise HTTPException(status_code=422, detail="Invalid measurement type.")
+    
+    if measurement.location != "inside":
+            raise HTTPException(status_code=422, detail="Invalid measurement location.")
+    
+    created = service.add(measurement)
+    if created is None:
+        return Response(status_code= status.HTTP_409_CONFLICT)
+    response.headers["Location"] ="/api/inside/pressure"
+    return created
+
+@app.get("/api/inside/pressure", response_model= Measurement)
+def get_inside_pressure():
+    measurement = service.get_measurement("pressure", "inside")
+    if measurement is None:
+        return Response(status_code=status.HTTP_404_NOT_FOUND)
+    return measurement
