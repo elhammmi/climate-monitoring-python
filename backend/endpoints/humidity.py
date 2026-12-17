@@ -1,10 +1,10 @@
 from fastapi import FastAPI, Response, status, HTTPException
-from models.measurement import Measurement
-from services.measurement_service import MeasurementService
+from backend.models.measurement import Measurement
+from backend.services.measurement_service import MeasurementService
 
 
 def map_inside_humidity_endpoints(app: FastAPI, service: MeasurementService) -> None:
-    @app.post("/api/inside/humidity",tatus_code=status.HTTP_201_CREATED, response_model=Measurement)
+    @app.post("/api/inside/humidity",status_code=status.HTTP_201_CREATED, response_model=Measurement)
     def add_inside_humidity(measurement: Measurement, response: Response):
         if measurement.type != "humidity":
             raise HTTPException(status_code=422, detail="Invalid measurement type.")

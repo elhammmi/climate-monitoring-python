@@ -1,11 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from repositories.measurement_repository import MeasurementRepository
-from services.measurement_service import MeasurementService
-from endpoints.outside_temperature import map_outside_temperature_endpoints
-from endpoints.inside_temperature import map_inside_temperature_endpoints
-from endpoints.humidity import map_inside_humidity_endpoints
-from endpoints.pressure import map_inside_pressure_endpoints
+from backend.repositories.measurement_repository import MeasurementRepository
+from backend.services.measurement_service import MeasurementService
+from backend.endpoints.outside_temperature import map_outside_temperature_endpoints
+from backend.endpoints.inside_temperature import map_inside_temperature_endpoints
+from backend.endpoints.humidity import map_inside_humidity_endpoints
+from backend.endpoints.pressure import map_inside_pressure_endpoints
 
 app = FastAPI()
 app.add_middleware(

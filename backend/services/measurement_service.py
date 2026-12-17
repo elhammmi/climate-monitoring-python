@@ -1,9 +1,9 @@
-from repositories.measurement_repository import MeasurementRepository
-from models.measurement import Measurement
+from backend.repositories.measurement_repository import MeasurementRepository
+from backend.models.measurement import Measurement
 from datetime import datetime
 
 class MeasurementService:
-    def __int__(self, repository:MeasurementRepository):
+    def __init__(self, repository:MeasurementRepository):
         self._repository= repository
 
     def add_measurement(self, measurement: Measurement) -> None|Measurement:

@@ -1,4 +1,4 @@
-from models.measurement import Measurement
+from backend.models.measurement import Measurement
 class MeasurementRepository:
     def __init__(self):
         #
