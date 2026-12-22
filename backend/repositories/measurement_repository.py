@@ -4,12 +4,12 @@ class MeasurementRepository:
         #
         self._measurement: dict[tuple[str, str], Measurement] = {}
 
-    def add_measurement(self, measurement: Measurement) -> Measurement| None:
+    def add_measurement(self, measurement: Measurement) -> Measurement:
         key = (measurement.type, measurement.location)
         self._measurement[key] = measurement
         return measurement
 
-    def get_measuremet(self, measurement_type: str, measurement_location: str) -> Measurement | None:
+    def get_measurement(self, measurement_type: str, measurement_location: str) -> Measurement | None:
         key = (measurement_type, measurement_location)
         return self._measurement.get(key)
 

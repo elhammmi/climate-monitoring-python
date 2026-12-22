@@ -10,16 +10,16 @@ class MeasurementService:
         self._validate_measurement(measurement)
 
         timestamp = self._parse_timestamp(measurement.timestamp)
-        latest = self._repository.get_measuremet(measurement.type, measurement.location)
+        latest = self._repository.get_measurement(measurement.type, measurement.location)
         if latest is not None:
-            latest_timestamp = self.parse_time(latest.timestamp)
+            latest_timestamp = self._parse_timestamp(latest.timestamp)
             if timestamp <= latest_timestamp:
                 return None
         return self._repository.add_measurement(measurement)
 
 
     def get_measurement(self, measurement_type:str, measuremet_location:str) -> None| Measurement:
-        return self._repository.get_measuremet(measurement_type, measuremet_location)
+        return self._repository.get_measurement(measurement_type, measuremet_location)
 
     def _validate_measurement(self, measurement: Measurement) -> None:
         match measurement.type:
@@ -47,8 +47,15 @@ class MeasurementService:
             case _:
                 raise ValueError("Unsupported measurement type.")
             
-    def parse_time(self, timestamp: str) -> datetime:
-        return datetime.strptime(timestamp, "%Y-%m-%d %H:%M %z")
+    def _parse_timestamp(self, timestamp: str) -> datetime:
+        normalized = timestamp.replace(" +", "+").replace(" -", "-")
+
+        parsed = datetime.fromisoformat(normalized)
+
+        if parsed.utcoffset() is None:
+            raise ValueError("Timestamp must contain timezone information.")
+
+        return parsed
 
 
          

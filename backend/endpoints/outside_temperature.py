@@ -11,13 +11,13 @@ def map_outside_temperature_endpoints(app:FastAPI, service:MeasurementService)->
         if measurement.location != "outside":
             raise HTTPException(status_code=422, detail="Invalid measurement location.")
     
-        created = service.add(measurement)
+        created = service.add_measurement(measurement)
         if created is None:
             return Response(status_code= status.HTTP_409_CONFLICT)
         response.headers["Location"] ="/api/temperature/outside"
         return created
 
-    @app.get("/api/temperature/outside", response_model= Measurement)
+    @app.get("/api/temperature/outside/latest", response_model= Measurement)
     def get_outside_temperature():
         measurement = service.get_measurement("temperature", "outside")
         if measurement is None:
