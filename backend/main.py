@@ -9,14 +9,12 @@ from backend.endpoints.inside_temperature import map_inside_temperature_endpoint
 from backend.endpoints.humidity import map_inside_humidity_endpoints
 from backend.endpoints.pressure import map_inside_pressure_endpoints
 
+
 def create_app() -> FastAPI:
     app = FastAPI(title="Climate Monitoring API")
 
     app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_methods=["*"],
-        allow_headers=["*"]
+        CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
     )
 
     repository = MeasurementRepository()
@@ -29,11 +27,7 @@ def create_app() -> FastAPI:
 
     frontend_path = Path(__file__).resolve().parent.parent / "frontend"
 
-    app.mount(
-        "/",
-        StaticFiles(directory=frontend_path, html=True),
-        name="frontend"
-    )
+    app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
 
     return app
 
