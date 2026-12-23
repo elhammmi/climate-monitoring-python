@@ -10,7 +10,7 @@ class InsideHumidityServiceTest(TestCase):
         self.repository = MeasurementRepository()
         self.service = MeasurementService(self.repository)
 
-    def test_should_return_201_when_measurement_is_valid(self):
+    def test_should_add_valid_humidity(self):
         # Arrange
         expected = Measurement(
             deviceId="test-device",
@@ -25,7 +25,7 @@ class InsideHumidityServiceTest(TestCase):
         # assert
         self.assertEqual(response, expected)
 
-    def test_should_raise_error_when_measurement_is_invalid(self):
+    def test_should_raise_validation_error_when_timestamp_is_empty(self):
         # Act and assert
         with self.assertRaises(ValidationError):
             Measurement(
@@ -98,3 +98,5 @@ class InsideHumidityServiceTest(TestCase):
             self.service.add_measurement(measurement)
 
         self.assertEqual(str(context.exception), "Humidity must be between 0 and 100.")
+
+   

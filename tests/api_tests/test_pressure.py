@@ -1,6 +1,5 @@
 from tests.api_test_base import ApiTestBase
 from backend.models.measurement import Measurement
-from datetime import datetime, UTC
 
 
 class AddInsidePressureTest(ApiTestBase):

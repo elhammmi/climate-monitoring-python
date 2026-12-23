@@ -25,7 +25,7 @@ class OutsideTemperatureServiceTest(TestCase):
         # assert
         self.assertEqual(response, expected)
 
-    def test_should_raise_error_when_outside_temperature_is_invalid(self):
+    def test_should_raise_validation_error_when_timestamp_is_empty(self):
         # Act and assert
         with self.assertRaises(ValidationError):
             Measurement(
@@ -65,5 +65,3 @@ class OutsideTemperatureServiceTest(TestCase):
         with self.assertRaises(ValueError) as context:
             self.service.add_measurement(measurement)
         self.assertEqual(str(context.exception), "Temperature unit must be °C.")
-
-    

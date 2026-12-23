@@ -5,12 +5,12 @@ from backend.repositories.measurement_repository import MeasurementRepository
 from backend.services.measurement_service import MeasurementService
 
 
-class InsidePressuerServiceTest(TestCase):
+class InsidePressureServiceTest(TestCase):
     def setUp(self) -> None:
         self.repository = MeasurementRepository()
         self.service = MeasurementService(self.repository)
 
-    def test_should_return_201_when_measurement_is_valid(self):
+    def test_should_add_valid_pressure(self):
         # Arrange
         expected = Measurement(
             deviceId="test-device",
@@ -25,7 +25,7 @@ class InsidePressuerServiceTest(TestCase):
         # assert
         self.assertEqual(response, expected)
 
-    def test_should_raise_error_when_measurement_is_invalid(self):
+    def test_should_raise_validation_error_when_timestamp_is_empty(self):
         # Act and assert
         with self.assertRaises(ValidationError):
             Measurement(

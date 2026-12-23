@@ -1,9 +1,8 @@
 from tests.api_test_base import ApiTestBase
 from backend.models.measurement import Measurement
-from datetime import datetime, UTC
 
 
-class AddOutsideTemperatureTest(ApiTestBase):
+class AddInsideTemperatureTest(ApiTestBase):
     endpoint = "/api/temperature/inside"
 
     def test_should_return_201_when_measurement_is_valid(self):

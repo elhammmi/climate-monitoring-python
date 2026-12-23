@@ -25,7 +25,7 @@ class InsideTemperatureServiceTest(TestCase):
         # assert
         self.assertEqual(response, expected)
 
-    def test_should_raise_error_when_inside_temperature_is_invalid(self):
+    def test_should_raise_validation_error_when_timestamp_is_empty(self):
         # Act and assert
         with self.assertRaises(ValidationError):
             Measurement(
