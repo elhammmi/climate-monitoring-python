@@ -16,7 +16,10 @@ def map_inside_temperature_endpoints(app: FastAPI, service: MeasurementService) 
         if measurement.location != "inside":
             raise HTTPException(status_code=422, detail="Invalid measurement location.")
 
-        created = service.add_measurement(measurement)
+        try:
+            created = service.add_measurement(measurement)
+        except ValueError as error:
+            raise HTTPException(status_code=422, detail=str(error))
         if created is None:
             return Response(status_code=status.HTTP_409_CONFLICT)
         response.headers["Location"] = "/api/temperature/inside"

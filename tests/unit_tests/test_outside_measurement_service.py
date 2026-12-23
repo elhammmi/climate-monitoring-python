@@ -51,3 +51,19 @@ class OutsideTemperatureServiceTest(TestCase):
         response = self.service.add_measurement(expected)
         # assert
         self.assertEqual(response, expected)
+
+    def test_should_raise_error_when_outside_temperature_unit_is_invalid(self):
+        # Arrange
+        measurement = Measurement(
+            deviceId="test-device",
+            type="temperature",
+            location="outside",
+            value=22.5,
+            unit="hPa",
+            timestamp="2026-12-17T18:00:04+01:00",
+        )
+        with self.assertRaises(ValueError) as context:
+            self.service.add_measurement(measurement)
+        self.assertEqual(str(context.exception), "Temperature unit must be °C.")
+
+    

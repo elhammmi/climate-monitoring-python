@@ -47,6 +47,8 @@ class MeasurementService:
                     raise ValueError("Pressure location must be inside.")
                 if measurement.unit != "hPa":
                     raise ValueError("Pressure unit must be hPa.")
+                if measurement.value <= 0:
+                    raise ValueError("Pressure must be greater than zero.")
 
             case _:
                 raise ValueError("Unsupported measurement type.")
