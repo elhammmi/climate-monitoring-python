@@ -73,13 +73,13 @@ type in the directory containing ClimateRelay.exe.
 ### Outside Temperature
 
 ```powershell
-.\ClimateRelay.exe -type outside-temp -url "https://localhost:8000/api/temperature/outside"
+.\ClimateRelay.exe -type outside-temp -url "http://localhost:8000/api/temperature/outside"
 ```
 
 ### Inside Temperature
 
 ```powershell
-.\ClimateRelay.exe -type inside-temp -url "https://localhost:8000/api/temperature/inside"
+.\ClimateRelay.exe -type inside-temp -url "http://localhost:8000/api/temperature/inside"
 ```
 
 ### Inside Humidity
