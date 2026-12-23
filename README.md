@@ -85,9 +85,13 @@ type in the directory containing ClimateRelay.exe.
 ### Inside Humidity
 
 ```powershell
-.\ClimateRelay.exe -type inside-humidity -url "https://localhost:8000/api/measurements/inside/humidity"
+.\ClimateRelay.exe -type inside-humidity -url "http://localhost:8000/api/humidity/inside"
 ```
+### Inside Pressure
 
+```powershell
+.\ClimateRelay.exe -type inside-pressure -url "http://localhost:8000/api/pressure/inside"
+```
 ClimateRelay is only required for receiving live sensor measurements. Measurements can also be submitted manually using Postman.
 
 
