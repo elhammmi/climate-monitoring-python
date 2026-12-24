@@ -19,7 +19,7 @@ def map_inside_pressure_endpoints(app: FastAPI, service: MeasurementService) -> 
         created = service.add_measurement(measurement)
         if created is None:
             return Response(status_code=status.HTTP_409_CONFLICT)
-        response.headers["Location"] = "/api/pressure/inside"
+        response.headers["Location"] = "/api/pressure/inside/latest"
         return created
 
     @app.get("/api/pressure/inside/latest", response_model=Measurement)

@@ -25,7 +25,7 @@ def map_outside_temperature_endpoints(
 
         if created is None:
             return Response(status_code=status.HTTP_409_CONFLICT)
-        response.headers["Location"] = "/api/temperature/outside"
+        response.headers["Location"] = "/api/temperature/outside/latest"
         return created
 
     @app.get("/api/temperature/outside/latest", response_model=Measurement)

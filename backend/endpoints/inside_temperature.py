@@ -22,7 +22,7 @@ def map_inside_temperature_endpoints(app: FastAPI, service: MeasurementService) 
             raise HTTPException(status_code=422, detail=str(error))
         if created is None:
             return Response(status_code=status.HTTP_409_CONFLICT)
-        response.headers["Location"] = "/api/temperature/inside"
+        response.headers["Location"] = "/api/temperature/inside/latest"
         return created
 
     @app.get("/api/temperature/inside/latest", response_model=Measurement)

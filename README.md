@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project was using Python and FastAPI. The API receives, validates, stores and retrieves climate measurements from ClimateRelay. It supports outside temperature (°C), inside temperature (°C), inside humidity (%) and inside pressure (hPa). A simple dashboard displays the latest measurements.
+I built this project using Python and FastAPI. The API receives climate data from ClimateRelay, validates it and stores the latest measurements. I also created a simple dashboard to display the data. In the group project, I was responsible for outside temperature. For this assignment, I decided to include inside temperature, humidity and pressure as well to get more hands-on experience with Python and FastAPI.
 
 ## Technologies
 
@@ -59,6 +59,16 @@ uvicorn backend.main:app --reload --port 8000
 | GET | `/api/humidity/inside/latest` | Get inside humidity |
 | POST | `/api/pressure/inside` | Add inside pressure |
 | GET | `/api/pressure/inside/latest` | Get inside pressure |
+
+## HTTP Status Codes
+
+| Status Code | Description |
+|---|---|
+| 200 OK | Measurement retrieved successfully |
+| 201 Created | Measurement added successfully |
+| 404 Not Found | No measurement available |
+| 409 Conflict | Older or duplicate measurement |
+| 422 Unprocessable Entity | Invalid measurement data |
 
 ## ClimateRelay
 
@@ -131,6 +141,6 @@ All 37 tests passed successfully. See the [Test Report](docs/test_report.md) for
 
 ## AI Usage
 
-ChatGPT was used as support for learning Python and FastAPI, discussing architecture, debugging, writing tests and improving documentation.
+ChatGPT was used as support for learning Python and FastAPI, discussing architecture, debugging, writing tests and improving documentation. I checked the code suggested by AI, made changes where needed and ran the tests to make sure everything worked as expected.
 
 
